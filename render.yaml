@@ -1,0 +1,9 @@
+services:
+  - type: web
+    name: phstatic
+    env: static
+    buildCommand: npm install --legacy-peer-deps && npm run build
+    staticPublishPath: dist
+    envVars:
+      - key: NODE_ENV
+        value: production
