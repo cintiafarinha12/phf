@@ -86,6 +86,8 @@ export const PerformanceHud: React.FC = () => {
 
   useEffect(() => {
     if (isVisible) {
+        // Mobile: atualiza a cada 1s. Desktop: a cada 500ms
+        const interval = isMobile ? 1000 : 500;
         requestRef.current = requestAnimationFrame(animate);
     } else {
         if (requestRef.current) cancelAnimationFrame(requestRef.current);
@@ -93,7 +95,7 @@ export const PerformanceHud: React.FC = () => {
     return () => {
       if (requestRef.current) cancelAnimationFrame(requestRef.current);
     };
-  }, [isVisible, config.METRICS_UPDATE_INTERVAL]);
+  }, [isVisible, config.METRICS_UPDATE_INTERVAL, isMobile]);
 
   if (!config.ENABLE_PERFORMANCE_HUD) return null;
 

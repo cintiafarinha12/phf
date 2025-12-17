@@ -143,7 +143,10 @@ export const InteractiveBackground: React.FC<InteractiveBackgroundProps> = ({ th
   const mouseRef = useRef({ x: -1000, y: -1000 });
 
   useEffect(() => {
-    if (isMobile) return;
+    if (isMobile) {
+      // Mobile: mostrar apenas gradient estático
+      return;
+    }
     const canvas = canvasRef.current;
     const container = containerRef.current;
     if (!canvas || !container) return;
@@ -155,7 +158,9 @@ export const InteractiveBackground: React.FC<InteractiveBackgroundProps> = ({ th
 
     const render = (currentTime: number = 0) => {
         const deltaTime = currentTime - lastFrameTime;
-        if (deltaTime < 16) {
+        // Mobile: throttle a 30fps (33ms). Desktop: 60fps (16ms)
+        const targetDelta = isMobile ? 33 : 16;
+        if (deltaTime < targetDelta) {
             animationFrameId = requestAnimationFrame(render);
             return;
         }

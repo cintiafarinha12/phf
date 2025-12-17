@@ -56,7 +56,9 @@ export const EasterEggMobile = ({ onClose }: { onClose: () => void }) => {
 
   const playBlip = () => {
     const audio = new Audio(SOUNDS.BLIP);
-    audio.volume = 0.3;
+    audio.volume = 0.2;
+    // Otimizado: volume reduzido e cleanup automático
+    setTimeout(() => audio.pause(), 100);
     audio.play().catch(() => {});
   };
 

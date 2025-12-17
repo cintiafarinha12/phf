@@ -55,9 +55,9 @@ export const MobileMenu: React.FC<MobileMenuProps> = ({ isOpen, onClose, onNavig
             initial={{ y: '100%' }}
             animate={{ y: 0 }}
             exit={{ y: '100%' }}
-            transition={{ type: 'spring', damping: 30, stiffness: 400, mass: 0.5 }}
+            transition={{ type: 'spring', damping: 40, stiffness: 300, mass: 0.6 }}
             className="fixed bottom-0 left-0 w-full bg-white rounded-t-[2rem] shadow-2xl z-[101] overflow-hidden border-t border-gray-100 flex flex-col will-change-transform"
-            style={{ transform: 'translateZ(0)' }}
+            style={{ transform: 'translateZ(0)', backfaceVisibility: 'hidden' }}
           >
             <div className="flex justify-center pt-3 pb-1" onClick={onClose}>
                 <div className="w-12 h-1 bg-gray-200 rounded-full"></div>
